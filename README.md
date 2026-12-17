@@ -77,16 +77,4 @@ Resultado da execução sintética (277 eventos): 100 pela associação direta, 
 - **Prefixo `55` pelo tamanho.** `55` é o prefixo do país e também um DDD. Um `regexp_replace('^55', '')` ingênuo cortaria o início do telefone de quem mora nesse DDD. Há um teste que fixa isso.
 - **Nulo legítimo x inconsistente.** A regra só se aplica quando o status e a resposta a exigem. Notificação que falhou, ou sem resposta, pode ter campo vazio.
 
-## Limitações
 
-- **Execução em Spark local.** Não foi executado no Databricks nem com dados reais.
-- **Regra de qualidade ilustrativa.** Os campos obrigatórios reais não foram especificados; os usados são uma decisão fictícia.
-- **Sem janela confirmada.** Não há limite de dias confirmado para a associação temporal. O parâmetro existe, mas o padrão é sem limite.
-- **Empates de data continuam ambíguos**, e são apenas sinalizados.
-- **Aging** vem como campo da fonte; a convenção de cálculo original não foi confirmada.
-- **Fora do escopo:** correção definitiva pela fonte original, envio e reenvio dos relatórios, reconciliação de entregas pendentes.
-- **Resultados.** Não há volumetria real dos registros recuperados nem medição formal de redução de custo computacional. O que o caso sustenta é o prazo de recuperação (cerca de dois dias) e o restabelecimento da entrega ao cliente.
-
-## Uso de IA
-
-O código original foi desenvolvido com apoio de IA. As regras de negócio, a estratégia de recuperação, a revisão e a validação foram conduzidas por mim. Esta reprodução também foi construída com apoio de IA, e o que ela afirma é verificado pelos testes e pelas execuções descritas acima.
